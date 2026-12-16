@@ -1,0 +1,27 @@
+{
+  "name": "fixer-theme",
+  "displayName": "Fixer",
+  "publisher": "jaisel",
+  "version": "0.1.0",
+  "description": "Night tailoring. Bone on near-black, one brass accent used rarely, oxblood only for what is wrong. Light mode is the same suit in daylight: ink on bone paper.",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Fixer Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/fixer-dark.json"
+      },
+      {
+        "label": "Fixer Light",
+        "uiTheme": "vs",
+        "path": "./themes/fixer-light.json"
+      }
+    ]
+  }
+}
