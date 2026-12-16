@@ -1,0 +1,130 @@
+/* Fixer 1.0.0: colours for Obsidian, with or without the Minimal theme.
+   Generated from palette.json. https://github.com/jaiselsingh1/fixer */
+
+body.theme-dark,
+.theme-dark.minimal-flexoki-dark {
+  /* Minimal theme */
+  --bg1: #151514;
+  --bg2: #0F0F0E;
+  --bg3: rgba(232, 227, 216, 0.05);
+  --ui1: #292826;
+  --ui2: #383633;
+  --ui3: #4A4740;
+  --tx1: #E8E3D8;
+  --tx2: #9D988B;
+  --tx3: #666257;
+  --tx4: #4A4740;
+  --hl1: rgba(210, 173, 96, 0.20);
+  --hl2: rgba(210, 173, 96, 0.28);
+  /* Default theme */
+  --background-primary: #151514;
+  --background-primary-alt: #1A1918;
+  --background-secondary: #0F0F0E;
+  --background-secondary-alt: #1A1918;
+  --background-modifier-border: #292826;
+  --background-modifier-border-hover: #383633;
+  --background-modifier-hover: rgba(232, 227, 216, 0.05);
+  --text-normal: #E8E3D8;
+  --text-muted: #9D988B;
+  --text-faint: #666257;
+  --text-selection: rgba(210, 173, 96, 0.20);
+  --text-highlight-bg: rgba(210, 173, 96, 0.28);
+  /* Accent */
+  --accent-h: 41;
+  --accent-s: 56%;
+  --accent-l: 60%;
+  /* Code */
+  --code-background: #1A1918;
+  --code-normal: #E8E3D8;
+  --code-comment: #9D988B;
+  --code-function: #D2AD60;
+  --code-keyword: #6AA1D0;
+  --code-string: #91AD6B;
+  --code-value: #DC8E5D;
+  --code-property: #9F90D0;
+  --code-tag: #65B5AD;
+  --code-important: #CA80AA;
+  --code-operator: #9D988B;
+  --code-punctuation: #9D988B;
+  /* Hues */
+  --color-red: #DE6E6D;
+  --color-red-rgb: 222, 110, 109;
+  --color-orange: #DC8E5D;
+  --color-orange-rgb: 220, 142, 93;
+  --color-yellow: #D2AD60;
+  --color-yellow-rgb: 210, 173, 96;
+  --color-green: #91AD6B;
+  --color-green-rgb: 145, 173, 107;
+  --color-cyan: #65B5AD;
+  --color-cyan-rgb: 101, 181, 173;
+  --color-blue: #6AA1D0;
+  --color-blue-rgb: 106, 161, 208;
+  --color-purple: #9F90D0;
+  --color-purple-rgb: 159, 144, 208;
+  --color-pink: #CA80AA;
+  --color-pink-rgb: 202, 128, 170;
+}
+
+body.theme-light,
+.theme-light.minimal-flexoki-light {
+  /* Minimal theme */
+  --bg1: #FCF7E8;
+  --bg2: #F7F1E3;
+  --bg3: rgba(26, 25, 23, 0.05);
+  --ui1: #EAE2D1;
+  --ui2: #DED7C5;
+  --ui3: #BDB7A8;
+  --tx1: #1A1917;
+  --tx2: #666257;
+  --tx3: #8D897D;
+  --tx4: #9D988B;
+  --hl1: rgba(128, 94, 11, 0.20);
+  --hl2: rgba(128, 94, 11, 0.28);
+  /* Default theme */
+  --background-primary: #FCF7E8;
+  --background-primary-alt: #F7F1E3;
+  --background-secondary: #F7F1E3;
+  --background-secondary-alt: #F7F1E3;
+  --background-modifier-border: #EAE2D1;
+  --background-modifier-border-hover: #DED7C5;
+  --background-modifier-hover: rgba(26, 25, 23, 0.05);
+  --text-normal: #1A1917;
+  --text-muted: #666257;
+  --text-faint: #8D897D;
+  --text-selection: rgba(128, 94, 11, 0.20);
+  --text-highlight-bg: rgba(128, 94, 11, 0.28);
+  /* Accent */
+  --accent-h: 43;
+  --accent-s: 84%;
+  --accent-l: 27%;
+  /* Code */
+  --code-background: #F7F1E3;
+  --code-normal: #1A1917;
+  --code-comment: #666257;
+  --code-function: #805E0B;
+  --code-keyword: #275E88;
+  --code-string: #4E6625;
+  --code-value: #994823;
+  --code-property: #5B4B86;
+  --code-tag: #086962;
+  --code-important: #813F67;
+  --code-operator: #666257;
+  --code-punctuation: #666257;
+  /* Hues */
+  --color-red: #8D2632;
+  --color-red-rgb: 141, 38, 50;
+  --color-orange: #994823;
+  --color-orange-rgb: 153, 72, 35;
+  --color-yellow: #805E0B;
+  --color-yellow-rgb: 128, 94, 11;
+  --color-green: #4E6625;
+  --color-green-rgb: 78, 102, 37;
+  --color-cyan: #086962;
+  --color-cyan-rgb: 8, 105, 98;
+  --color-blue: #275E88;
+  --color-blue-rgb: 39, 94, 136;
+  --color-purple: #5B4B86;
+  --color-purple-rgb: 91, 75, 134;
+  --color-pink: #813F67;
+  --color-pink-rgb: 129, 63, 103;
+}

@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Build every Fixer theme from palette.json, after checking it. Run: python3 generate.py"""
-import json, os, shutil, sys, zipfile
+import colorsys, json, os, sys, zipfile
 import check, color
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = json.load(open(os.path.join(HERE, "palette.json")))
-DIST = os.path.join(HERE, "dist")
 VERSION = P["version"]
 MODES = [("dark", "Fixer Dark"), ("light", "Fixer Light")]
 HUES = list(P["hues"])
+REPO = "https://github.com/jaiselsingh1/fixer"
+SITE = "https://jaisel.env.pm/fixer"
 
 
 def build_scales():
@@ -336,26 +337,29 @@ def vscode_theme(c, mode, name):
             "colors": colors, "tokenColors": tokens}
 
 
-def vscode_package(root):
+def vscode_package():
+    """The extension folder's generated files, and an installable .vsix in build/ (not committed)."""
     pkg = {
         "name": "fixer-theme", "displayName": "Fixer", "publisher": "jaisel", "version": VERSION,
-        "description": P["about"], "engines": {"vscode": "^1.70.0"}, "categories": ["Themes"],
+        "description": P["about"], "license": "MIT", "engines": {"vscode": "^1.70.0"}, "categories": ["Themes"],
+        "keywords": ["theme", "color-theme", "dark", "light"], "homepage": SITE, "repository": {"type": "git", "url": REPO + ".git"},
         "contributes": {"themes": [
             {"label": n, "uiTheme": "vs-dark" if m == "dark" else "vs", "path": f"./themes/fixer-{m}.json"}
             for m, n in MODES]},
     }
-    ext = os.path.join(root, "extension")
-    write(os.path.join(ext, "package.json"), json.dumps(pkg, indent=2))
+    ext = os.path.join(HERE, "vscode")
+    write(os.path.join(ext, "package.json"), json.dumps(pkg, indent=2) + "\n")
     for m, n in MODES:
-        write(os.path.join(ext, "themes", f"fixer-{m}.json"), json.dumps(vscode_theme(THEME[m], m, n), indent=2))
-    write(os.path.join(ext, "README.md"), f"# Fixer\n\n{P['about']}\n")
+        write(os.path.join(ext, "themes", f"fixer-{m}.json"), json.dumps(vscode_theme(THEME[m], m, n), indent=2) + "\n")
+    about = P["about"].replace("&", "&amp;").replace("<", "&lt;")
     manifest = f"""<?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
   <Metadata>
     <Identity Language="en-US" Id="fixer-theme" Version="{VERSION}" Publisher="jaisel"/>
     <DisplayName>Fixer</DisplayName>
-    <Description xml:space="preserve">{P['about']}</Description>
+    <Description xml:space="preserve">{about}</Description>
     <Categories>Themes</Categories>
+    <License>extension/LICENSE</License>
     <Properties>
       <Property Id="Microsoft.VisualStudio.Code.Engine" Value="^1.70.0"/>
       <Property Id="Microsoft.VisualStudio.Code.ExtensionKind" Value="ui,workspace"/>
@@ -368,8 +372,10 @@ def vscode_package(root):
 """
     ctypes = ('<?xml version="1.0" encoding="utf-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
               '<Default Extension=".json" ContentType="application/json"/><Default Extension=".md" ContentType="text/markdown"/>'
-              '<Default Extension=".vsixmanifest" ContentType="text/xml"/></Types>')
-    vsix = os.path.join(DIST, f"fixer-theme-{VERSION}.vsix")
+              '<Default Extension=".vsixmanifest" ContentType="text/xml"/>'
+              '<Override PartName="/extension/LICENSE" ContentType="text/plain"/></Types>')
+    vsix = os.path.join(HERE, "build", f"fixer-theme-{VERSION}.vsix")
+    os.makedirs(os.path.dirname(vsix), exist_ok=True)
     with zipfile.ZipFile(vsix, "w", zipfile.ZIP_DEFLATED) as z:
         def add(name, text):  # fixed date, so the same palette gives the same file
             info = zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0))
@@ -377,11 +383,138 @@ def vscode_package(root):
             z.writestr(info, text)
         add("[Content_Types].xml", ctypes)
         add("extension.vsixmanifest", manifest)
-        for dp, _, fs in os.walk(ext):
-            for f in sorted(fs):
-                full = os.path.join(dp, f)
-                add(os.path.relpath(full, root), open(full).read())
+        add("extension/LICENSE", open(os.path.join(HERE, "LICENSE")).read())
+        for f in ("package.json", "README.md", "themes/fixer-dark.json", "themes/fixer-light.json"):
+            add("extension/" + f, open(os.path.join(ext, f)).read())
     return vsix
+
+
+# ── Obsidian ─────────────────────────────────────────────────────────────
+def rgb(hex_):
+    return ", ".join(str(int(hex_[i:i + 2], 16)) for i in (1, 3, 5))
+
+
+def hsl(hex_):
+    h, l, s = colorsys.rgb_to_hls(*(int(hex_[i:i + 2], 16) / 255 for i in (1, 3, 5)))
+    return round(h * 360), round(s * 100), round(l * 100)
+
+
+def obsidian_mode(mode):
+    c, n = THEME[mode], SCALES["neutral"]
+    ui3, tx4 = (n["700"], n["700"]) if mode == "dark" else (n["300"], n["400"])
+    h, s, l = hsl(c["brass"])
+    groups = [
+        ("Minimal theme", {
+            "bg1": c["bg1"], "bg2": c["bg0"], "bg3": f"rgba({rgb(c['text'])}, 0.05)",
+            "ui1": c["line"], "ui2": c["line2"], "ui3": ui3,
+            "tx1": c["text"], "tx2": c["muted"], "tx3": c["faint"], "tx4": tx4,
+            "hl1": f"rgba({rgb(c['brass'])}, 0.20)", "hl2": f"rgba({rgb(c['brass'])}, 0.28)"}),
+        ("Default theme", {
+            "background-primary": c["bg1"], "background-primary-alt": c["bg2"],
+            "background-secondary": c["bg0"], "background-secondary-alt": c["bg2"],
+            "background-modifier-border": c["line"], "background-modifier-border-hover": c["line2"],
+            "background-modifier-hover": f"rgba({rgb(c['text'])}, 0.05)",
+            "text-normal": c["text"], "text-muted": c["muted"], "text-faint": c["faint"],
+            "text-selection": f"rgba({rgb(c['brass'])}, 0.20)", "text-highlight-bg": f"rgba({rgb(c['brass'])}, 0.28)"}),
+        ("Accent", {"accent-h": h, "accent-s": f"{s}%", "accent-l": f"{l}%"}),
+        ("Code", {
+            "code-background": c["bg2"], "code-normal": c["text"], "code-comment": c["comment"],
+            "code-function": c["brass"], "code-keyword": c["slate"], "code-string": c["moss"],
+            "code-value": c["rust"], "code-property": c["iris"], "code-tag": c["verdigris"],
+            "code-important": c["plum"], "code-operator": c["muted"], "code-punctuation": c["muted"]}),
+        ("Hues", {}),
+    ]
+    for name, hue in (("red", "oxblood"), ("orange", "rust"), ("yellow", "brass"), ("green", "moss"),
+                      ("cyan", "verdigris"), ("blue", "slate"), ("purple", "iris"), ("pink", "plum")):
+        groups[-1][1][f"color-{name}"] = c[hue]
+        groups[-1][1][f"color-{name}-rgb"] = rgb(c[hue])
+    body = "\n".join(f"  /* {g} */\n" + "\n".join(f"  --{k}: {v};" for k, v in vs.items()) for g, vs in groups)
+    return f"body.theme-{mode},\n.theme-{mode}.minimal-flexoki-{mode} {{\n{body}\n}}\n"
+
+
+def obsidian():
+    return (f"/* Fixer {VERSION}: colours for Obsidian, with or without the Minimal theme.\n"
+            f"   Generated from palette.json. {REPO} */\n\n" + obsidian_mode("dark") + "\n" + obsidian_mode("light"))
+
+
+# ── CSS and JSON ─────────────────────────────────────────────────────────
+def public(mode):
+    """The resolved theme under the names other people see."""
+    c = THEME[mode]
+    return {**{name: c[k] for k, (name, _) in ROLES.items()}, **{h: c[h] for h in HUES}}
+
+
+def css():
+    def block(selector, values, pad=""):
+        return f"{pad}{selector} {{\n" + "\n".join(f"{pad}  --fixer-{k}: {v};" for k, v in values.items()) + f"\n{pad}}}\n"
+    scale = {f"{h}-{s}": v for h, steps in SCALES.items() for s, v in steps.items()}
+    return (f"/* Fixer {VERSION}. Generated from palette.json. {REPO} */\n\n" + block(":root", {**P["named"], **scale})
+            + "\n/* Roles follow the system. Set data-theme to \"light\" or \"dark\" to choose. */\n"
+            + block(":root", public("light"))
+            + "\n@media (prefers-color-scheme: dark) {\n" + block(':root:not([data-theme="light"])', public("dark"), "  ") + "}\n\n"
+            + block(':root[data-theme="dark"]', public("dark")))
+
+
+def as_json():
+    return json.dumps({"name": P["name"], "version": VERSION, "named": P["named"], "scales": SCALES,
+                       "jobs": JOBS, "uses": {name: use for name, use in ROLES.values()},
+                       "themes": {m: public(m) for m, _ in MODES}}, indent=2) + "\n"
+
+
+# ── Images ───────────────────────────────────────────────────────────────
+MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+SNIPPET = [  # (role, text) runs, one list per line
+    [("comment", "# Pull grows with distance, so it is always against x.")],
+    [("plum", "@dataclass")],
+    [("slate", "class"), ("text", " "), ("verdigris", "Spring"), ("muted", ":")],
+    [("iris", "    stiffness"), ("muted", ": "), ("verdigris", "float"), ("muted", " = "), ("rust", "120.0")],
+    [("iris", "    label"), ("muted", ": "), ("verdigris", "str"), ("muted", " = "), ("moss", '"coil"')],
+    [],
+    [("slate", "    def"), ("text", " "), ("brass", "force"), ("muted", "("), ("plum", "self"), ("muted", ", "),
+     ("text", "x"), ("muted", "):")],
+    [("slate", "        if"), ("text", " x "), ("slate", "is"), ("text", " "), ("rust", "None"), ("muted", ":")],
+    [("slate", "            raise"), ("text", " "), ("verdigris", "ValueError"), ("muted", "("), ("moss", '"no x"'), ("muted", ")")],
+    [("slate", "        return"), ("muted", " -"), ("plum", "self"), ("muted", "."), ("iris", "stiffness"),
+     ("muted", " * "), ("text", "x")],
+]
+
+
+def svg(w, h, title, body):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img">\n'
+            f"<title>{title}</title>\n" + "\n".join(body) + "\n</svg>\n")
+
+
+def image_code(mode, name):
+    c, w, h = THEME[mode], 720, 380
+    out = [f'<rect width="{w}" height="{h}" rx="10" fill="{c["bg1"]}"/>',
+           f'<g font-family="{MONO}" font-size="16" xml:space="preserve">']
+    for i, line in enumerate(SNIPPET):
+        y = 48 + i * 27
+        out.append(f'<text x="28" y="{y}" fill="{c["faint"]}" font-size="13">{i + 1:>2}</text>')
+        runs = "".join(f'<tspan fill="{c[role]}">{t.replace("&", "&amp;").replace("<", "&lt;").replace(" ", chr(160))}</tspan>'
+                       for role, t in line)
+        out.append(f'<text x="66" y="{y}">{runs}</text>')
+    out.append("</g>")
+    size = (w - 56 - 7 * 8) / 8
+    out += [f'<rect x="{28 + i * (size + 8):.1f}" y="328" width="{size:.1f}" height="24" rx="4" fill="{c[hue]}"/>'
+            for i, hue in enumerate(HUES)]
+    return svg(w, h, f"Python code in {name}", out)
+
+
+def image_palette():
+    c, cell, left, top = THEME["light"], 60, 120, 52
+    steps, rows = P["steps"], list(SCALES)
+    w, h = left + cell * len(steps) + 28, top + 44 * len(rows) + 24
+    out = [f'<rect width="{w}" height="{h}" rx="10" fill="{c["bg1"]}"/>', f'<g font-family="{MONO}" font-size="12">']
+    out += [f'<text x="{left + i * cell + cell / 2:.0f}" y="34" text-anchor="middle" fill="{c["muted"]}">{s}</text>'
+            for i, s in enumerate(steps)]
+    for r, hue in enumerate(rows):
+        y = top + r * 44
+        out.append(f'<text x="28" y="{y + 25}" fill="{c["text"]}">{hue}</text>')
+        out += [f'<rect x="{left + i * cell}" y="{y}" width="{cell}" height="40" fill="{SCALES[hue][s]}"/>'
+                for i, s in enumerate(steps)]
+    out.append("</g>")
+    return svg(w, h, "Every step of every Fixer hue", out)
 
 
 JOBS = {
@@ -389,11 +522,13 @@ JOBS = {
     "moss": "Strings", "verdigris": "Types, additions", "slate": "Keywords, links, info, modified",
     "iris": "Properties, attributes", "plum": "`self` and `this`, decorators, escapes",
 }
-USES = {
-    "bg0": "Side panels, title bar, status bar", "bg1": "Editor and terminal background", "bg2": "Popups, inputs, hover",
-    "bg3": "Selected list item", "line": "Borders", "line2": "Strong borders", "faint": "Line numbers, disabled text",
-    "muted": "Labels, punctuation", "comment": "Comments", "text2": "Secondary text", "text": "Body text",
-    "bright": "Emphasis", "selection": "Selected text background",
+ROLES = {  # short name used by the builders: (public name, use)
+    "bg1": ("background", "Editor, terminal and page background"), "bg0": ("panel", "Side panels, title bar, status bar"),
+    "bg2": ("surface", "Popups, inputs, hover"), "bg3": ("surface-selected", "Selected list item"),
+    "line": ("border", "Borders"), "line2": ("border-strong", "Strong borders"),
+    "faint": ("faint", "Line numbers, disabled text"), "muted": ("muted", "Labels, punctuation"),
+    "comment": ("comment", "Comments"), "text2": ("text-secondary", "Secondary text"), "text": ("text", "Body text"),
+    "bright": ("text-strong", "Emphasis"), "selection": ("selection", "Selected text background"),
 }
 
 
@@ -413,15 +548,17 @@ def document(tightest):
                         [[s, *(f"`{SCALES[h][s]}`" for h in SCALES)] for s in P["steps"]]),
         "named": table(["Name", "Value"], [[k.title(), f"`{v}`"] for k, v in P["named"].items()]),
         "roles": table(["Role", "Use", "Dark", "Light"],
-                       [[f"`{k}`", u, f"`{d[k]}`", f"`{l[k]}`"] for k, u in USES.items()]),
+                       [[f"`{name}`", use, f"`{d[k]}`", f"`{l[k]}`"] for k, (name, use) in ROLES.items()]),
     }
-    path = os.path.join(HERE, "docs", "PALETTE.md")
-    text = open(path).read()
-    for name, body in tables.items():
-        start = f"<!-- table:{name} -->"
-        before, rest = text.split(start)
-        text = before + start + "\n\n" + body + "\n\n" + rest[rest.index("<!-- end -->"):]
-    open(path, "w").write(text)
+    for path in ("docs/PALETTE.md", "README.md"):
+        path = os.path.join(HERE, path)
+        text = open(path).read()
+        for name, body in tables.items():
+            start = f"<!-- table:{name} -->"
+            if start in text:
+                before, rest = text.split(start)
+                text = before + start + "\n\n" + body + "\n\n" + rest[rest.index("<!-- end -->"):]
+        write(path, text)
 
 
 def build():
@@ -435,12 +572,16 @@ def build():
             tightest.append([m.title(), rule, low[1], f"{low[2]:.{2 if low[3] >= 3 else 3}f}", str(low[3])])
     if failed:
         sys.exit("Nothing written: the palette breaks its own rules.")
-    shutil.rmtree(DIST, ignore_errors=True)
     for m, n in MODES:
-        write(os.path.join(DIST, "ghostty", n), ghostty(THEME[m]))
-    write(os.path.join(DIST, "zed", "fixer.json"), json.dumps(zed(), indent=2))
+        write(os.path.join(HERE, "ghostty", n), ghostty(THEME[m]))
+        write(os.path.join(HERE, "images", f"fixer-{m}.svg"), image_code(m, n))
+    write(os.path.join(HERE, "images", "palette.svg"), image_palette())
+    write(os.path.join(HERE, "zed", "fixer.json"), json.dumps(zed(), indent=2) + "\n")
+    write(os.path.join(HERE, "obsidian", "fixer.css"), obsidian())
+    write(os.path.join(HERE, "css", "fixer.css"), css())
+    write(os.path.join(HERE, "css", "fixer.json"), as_json())
     document(tightest)
-    print("vsix:", vscode_package(os.path.join(DIST, "vscode")))
+    print("built:", os.path.relpath(vscode_package(), HERE))
 
 
 if __name__ == "__main__":

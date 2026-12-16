@@ -2,14 +2,26 @@
   "name": "fixer-theme",
   "displayName": "Fixer",
   "publisher": "jaisel",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "Night tailoring. Dyed wool on near-black, ink on cream paper. Eight hues, each with a job; brass is the signature and oxblood is only for what is wrong.",
+  "license": "MIT",
   "engines": {
     "vscode": "^1.70.0"
   },
   "categories": [
     "Themes"
   ],
+  "keywords": [
+    "theme",
+    "color-theme",
+    "dark",
+    "light"
+  ],
+  "homepage": "https://jaisel.env.pm/fixer",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jaiselsingh1/fixer.git"
+  },
   "contributes": {
     "themes": [
       {

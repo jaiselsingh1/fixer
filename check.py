@@ -120,7 +120,7 @@ if __name__ == "__main__":
     from generate import HUES, MODES, THEME
     failed = False
     for mode, name in MODES:
-        path = os.path.join(HERE, "dist", "vscode", "extension", "themes", f"fixer-{mode}.json")
+        path = os.path.join(HERE, "vscode", "themes", f"fixer-{mode}.json")
         rows, bad = check(json.load(open(path)), {h: THEME[mode][h] for h in HUES})
         report(name, rows, bad)
         failed |= bool(bad)

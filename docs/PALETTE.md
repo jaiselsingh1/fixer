@@ -111,18 +111,18 @@ Themes refer to roles, not to hex values. Both modes have the same roles.
 
 | Role | Use | Dark | Light |
 | --- | --- | --- | --- |
-| `bg0` | Side panels, title bar, status bar | `#0F0F0E` | `#F7F1E3` |
-| `bg1` | Editor and terminal background | `#151514` | `#FCF7E8` |
-| `bg2` | Popups, inputs, hover | `#1A1918` | `#F7F1E3` |
-| `bg3` | Selected list item | `#21201E` | `#F1EBDA` |
-| `line` | Borders | `#292826` | `#EAE2D1` |
-| `line2` | Strong borders | `#383633` | `#DED7C5` |
+| `background` | Editor, terminal and page background | `#151514` | `#FCF7E8` |
+| `panel` | Side panels, title bar, status bar | `#0F0F0E` | `#F7F1E3` |
+| `surface` | Popups, inputs, hover | `#1A1918` | `#F7F1E3` |
+| `surface-selected` | Selected list item | `#21201E` | `#F1EBDA` |
+| `border` | Borders | `#292826` | `#EAE2D1` |
+| `border-strong` | Strong borders | `#383633` | `#DED7C5` |
 | `faint` | Line numbers, disabled text | `#666257` | `#8D897D` |
 | `muted` | Labels, punctuation | `#9D988B` | `#666257` |
 | `comment` | Comments | `#9D988B` | `#666257` |
-| `text2` | Secondary text | `#BDB7A8` | `#4A4740` |
+| `text-secondary` | Secondary text | `#BDB7A8` | `#4A4740` |
 | `text` | Body text | `#E8E3D8` | `#1A1917` |
-| `bright` | Emphasis | `#F7F1E3` | `#0F0F0E` |
+| `text-strong` | Emphasis | `#F7F1E3` | `#0F0F0E` |
 | `selection` | Selected text background | `#2F2206` | `#F1E7D2` |
 
 <!-- end -->
@@ -172,8 +172,3 @@ Fixer differs from Flexoki in three ways. Its accents are less saturated. It set
 3. Follow the syntax table. If the app has fewer categories, keep strings, functions, types and comments distinct first.
 4. Keep fills behind text at 10% opacity or less, and use a border if a match must stand out.
 5. Add a builder function to `generate.py` so the port is rebuilt with everything else.
-
-## Changelog
-
-- **0.2.0, 16 December 2026.** Eight hues with 13 steps each, cream light mode, checked contrast, new syntax mapping, language server colours, and diff, merge, testing and chart colours.
-- **0.1.0, 16 December 2026.** First version, with six hand-picked accents.

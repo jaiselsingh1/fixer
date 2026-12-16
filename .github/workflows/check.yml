@@ -1,0 +1,15 @@
+name: Check
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  palette:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check the rules and rebuild
+        run: python3 generate.py
+      - name: Fail if committed files are out of date
+        run: git add -A && git diff --cached --exit-code --stat
