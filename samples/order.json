@@ -1,0 +1,7 @@
+{
+  "client": "A. Client",
+  "pieces": 3,
+  "rush": false,
+  "notes": null,
+  "cloth": { "kind": "wool", "weight": 11.5, "tags": ["navy", "twill"] }
+}

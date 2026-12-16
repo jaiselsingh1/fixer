@@ -1,3 +1,3 @@
 # Fixer
 
-Night tailoring. Bone on near-black, one brass accent used rarely, oxblood only for what is wrong. Light mode is the same suit in daylight: ink on bone paper.
+Night tailoring. Dyed wool on near-black, ink on cream paper. Eight hues, each with a job; brass is the signature and oxblood is only for what is wrong.

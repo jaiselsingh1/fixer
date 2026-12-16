@@ -1,82 +1,50 @@
 {
   "name": "Fixer",
-  "about": "Night tailoring. Bone on near-black, one brass accent used rarely, oxblood only for what is wrong. Light mode is the same suit in daylight: ink on bone paper.",
-  "dark": {
-    "bg0": "#0F0F0E",
-    "bg1": "#151514",
-    "bg2": "#1A1918",
-    "bg3": "#232220",
-    "line": "#2A2826",
-    "line2": "#3A3835",
-    "faint": "#75716A",
-    "muted": "#8C877D",
-    "text2": "#B5AFA3",
-    "text": "#E8E3D8",
-    "bright": "#F2EEE6",
-    "brass": "#B08D57",
-    "brassHi": "#C9A56E",
-    "oxblood": "#C4645A",
-    "sage": "#8E9C7E",
-    "slate": "#7F93A3",
-    "tan": "#B9A27E",
-    "plum": "#A08A99",
-    "selection": "#2E2A22",
-    "ansi": [
-      "#1A1918",
-      "#C4645A",
-      "#8E9C7E",
-      "#B08D57",
-      "#7F93A3",
-      "#A08A99",
-      "#7E9A97",
-      "#B5AFA3",
-      "#75716A",
-      "#CC6B60",
-      "#A3B092",
-      "#C9A56E",
-      "#97A9B7",
-      "#B49FAD",
-      "#96B0AD",
-      "#F2EEE6"
-    ]
+  "version": "0.2.0",
+  "about": "Night tailoring. Dyed wool on near-black, ink on cream paper. Eight hues, each with a job; brass is the signature and oxblood is only for what is wrong.",
+  "named": {
+    "night": "#0F0F0E",
+    "cloth": "#151514",
+    "bone": "#E8E3D8",
+    "ink": "#1A1917",
+    "paper": "#FCF7E8"
   },
-  "light": {
-    "bg0": "#F1EEE6",
-    "bg1": "#F8F6F0",
-    "bg2": "#EAE6DC",
-    "bg3": "#E0DBCF",
-    "line": "#D8D2C4",
-    "line2": "#C6BFB0",
-    "faint": "#8C867A",
-    "muted": "#6F6A61",
-    "text2": "#4A4640",
-    "text": "#1A1917",
-    "bright": "#0F0F0E",
-    "brass": "#8A6A33",
-    "brassHi": "#A07D3E",
-    "oxblood": "#8A3B34",
-    "sage": "#556347",
-    "slate": "#3F5566",
-    "tan": "#7A6342",
-    "plum": "#6E4F63",
-    "selection": "#E6DCC6",
-    "ansi": [
-      "#1A1917",
-      "#8A3B34",
-      "#556347",
-      "#8A6A33",
-      "#3F5566",
-      "#6E4F63",
-      "#3E625F",
-      "#6F6A61",
-      "#8C867A",
-      "#A3493F",
-      "#6A7A59",
-      "#A07D3E",
-      "#546D80",
-      "#85627A",
-      "#4F7A76",
-      "#0F0F0E"
-    ]
+  "steps": ["50", "100", "150", "200", "300", "400", "500", "600", "700", "800", "850", "900", "950"],
+  "neutral": {
+    "hue": 89,
+    "lightness": [0.960, 0.940, 0.915, 0.880, 0.780, 0.680, 0.630, 0.497, 0.400, 0.335, 0.278, 0.245, 0.214],
+    "chroma":    [0.020, 0.023, 0.025, 0.025, 0.022, 0.019, 0.018, 0.018, 0.013, 0.007, 0.005, 0.004, 0.002]
+  },
+  "ramp": {
+    "lightness": {"50": 0.960, "100": 0.930, "150": 0.895, "200": 0.855, "800": 0.350, "850": 0.305, "900": 0.262, "950": 0.222},
+    "chroma": {"50": 0.16, "100": 0.28, "150": 0.42, "200": 0.58, "300": 0.82, "500": 1.0, "700": 0.92, "800": 0.74, "850": 0.60, "900": 0.46, "950": 0.32}
+  },
+  "hues": {
+    "oxblood":   {"400": [0.670, 0.140, 22],  "600": [0.435, 0.137, 19]},
+    "rust":      {"400": [0.715, 0.115, 52],  "600": [0.498, 0.120, 43]},
+    "brass":     {"400": [0.765, 0.105, 84],  "600": [0.505, 0.100, 83]},
+    "moss":      {"400": [0.710, 0.095, 127], "600": [0.475, 0.095, 127]},
+    "verdigris": {"400": [0.720, 0.080, 187], "600": [0.470, 0.080, 187]},
+    "slate":     {"400": [0.690, 0.090, 245], "600": [0.465, 0.090, 245]},
+    "iris":      {"400": [0.690, 0.095, 295], "600": [0.455, 0.095, 295]},
+    "plum":      {"400": [0.690, 0.105, 345], "600": [0.465, 0.105, 345]}
+  },
+  "roles": {
+    "dark": {
+      "bg0": "night", "bg1": "cloth", "bg2": "neutral.950", "bg3": "neutral.900",
+      "line": "neutral.850", "line2": "neutral.800",
+      "faint": "neutral.600", "muted": "neutral.400", "comment": "neutral.400",
+      "text2": "neutral.300", "text": "bone", "bright": "neutral.50",
+      "selection": "brass.900", "accent": "400", "ansiBright": "300",
+      "ansiBlack": "neutral.950", "ansiWhite": "neutral.300", "ansiBrightBlack": "neutral.400", "ansiBrightWhite": "neutral.50"
+    },
+    "light": {
+      "bg0": "neutral.50", "bg1": "paper", "bg2": "neutral.50", "bg3": "neutral.100",
+      "line": "neutral.150", "line2": "neutral.200",
+      "faint": "neutral.500", "muted": "neutral.600", "comment": "neutral.600",
+      "text2": "neutral.700", "text": "ink", "bright": "night",
+      "selection": "brass.100", "accent": "600", "ansiBright": "700",
+      "ansiBlack": "ink", "ansiWhite": "neutral.600", "ansiBrightBlack": "neutral.700", "ansiBrightWhite": "night"
+    }
   }
 }

@@ -1,0 +1,13 @@
+/* Paper by day, cloth by night. */
+:root { --paper: #FCF7E8; }
+
+.jacket > a:hover,
+#lapel[data-notch="peak"] {
+  color: var(--paper);
+  margin: 1.5rem auto 0;
+  transition: color 150ms ease-in-out;
+}
+
+@media (prefers-color-scheme: dark) {
+  .jacket { background: rgb(21 21 20 / 90%) !important; }
+}
